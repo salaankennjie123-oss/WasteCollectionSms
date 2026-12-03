@@ -1,0 +1,17 @@
+  // Route dashboard links to the collection performance view.
+  if (document.body.classList.contains('admin-page')) {
+    const params = new URLSearchParams(location.search);
+    if (location.pathname.endsWith('/admin.php') && (!params.has('p') || params.get('p') === 'dashboard')) {
+      location.replace('performance.php');
+    }
+
+    // Notification status wording must not imply device delivery.
+    document.querySelectorAll('.success-box').forEach((el) => {
+      if (/all messages delivered/i.test(el.textContent)) el.textContent = 'All notification submissions were processed.';
+    });
+    document.querySelectorAll('.status-badge').forEach((el) => {
+      const label = el.textContent.trim().toUpperCase();
+      if (label === 'SENT') el.textContent = 'SUBMITTED';
+      if (label === 'FAILED') el.textContent = 'SUBMISSION FAILED';
+    });
+  }
